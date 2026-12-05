@@ -30,7 +30,7 @@ export default function TechnologiesSection() {
         Stack y gestión
       </p>
       <h2 className="mt-2 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
-        Tecnologías
+        Tecnología y habilidades
       </h2>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-text-muted">
         He trabajado como desarrollador por +15 años tanto en frontend como en

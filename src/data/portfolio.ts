@@ -34,7 +34,7 @@ export const profileMetadata: ProfileMetadata = {
 export const navigationLinks: NavigationLink[] = [
   { label: "Proyectos", href: "#projects" },
   { label: "Artículos", href: "#articles" },
-  { label: "Tecnologías", href: "#tech" },
+  { label: "Tecnología y habilidades", href: "#tech" },
   { label: "Sobre mí", href: "#about" },
 ];
 
@@ -175,6 +175,7 @@ export const technologyCategories: TechnologyCategory[] = [
       "Liderazgo de equipos",
       "Management de proyectos",
       "Metodologías ágiles (Scrum y Kanban)",
+      "ITIL",
     ],
   },
   {
