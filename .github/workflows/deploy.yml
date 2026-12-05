@@ -1,0 +1,99 @@
+name: Despliegue estático a GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+  schedule:
+    # Sincronización semanal de artículos de Medium (lunes 08:00 UTC)
+    - cron: "0 8 * * 1"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Sincronizar, verificar y desplegar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Sincronizar feed de Medium (solo schedule / manual)
+        id: sync
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          npm run sync:articles
+
+          if git diff --quiet src/data/medium-articles.json; then
+            echo "Sin cambios en medium-articles.json; se omite el build y despliegue."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/medium-articles.json
+          git commit -m "chore: actualizar snapshot de artículos de Medium"
+          git push
+          echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+
+      - name: Configurar GitHub Pages
+        id: pages
+        if: steps.sync.outputs.should_deploy == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Ejecutar linter
+        if: steps.sync.outputs.should_deploy == 'true'
+        run: npm run lint
+
+      - name: Verificar tipos TypeScript
+        if: steps.sync.outputs.should_deploy == 'true'
+        run: npm run typecheck
+
+      - name: Ejecutar pruebas unitarias con cobertura
+        if: steps.sync.outputs.should_deploy == 'true'
+        run: npm run test:coverage
+
+      - name: Compilar exportación estática
+        if: steps.sync.outputs.should_deploy == 'true'
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
+
+      - name: Subir artefacto de GitHub Pages
+        if: steps.sync.outputs.should_deploy == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        if: steps.sync.outputs.should_deploy == 'true'
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Variante oscura controlada por la clase .dark en el elemento html */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Mapeo de utilidades Tailwind v4 a variables CSS reactivas por tema y fuentes */
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* Tokens del tema claro */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: #e2e8f0;
+  --accent-primary: #0284c7;
+  --accent-secondary: #4f46e5;
+  color-scheme: light;
+}
+
+/* Tokens del tema oscuro (activo por defecto) */
+.dark {
+  --bg-primary: #0b0f19;
+  --bg-surface: #111827;
+  --bg-elevated: #1e293b;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-subtle: #1e293b;
+  --accent-primary: #38bdf8;
+  --accent-secondary: #818cf8;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Margen superior al navegar por anclas bajo la cabecera fija */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Contorno accesible visible al navegar con teclado */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+/* Respeta la preferencia del usuario para reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-bg-svg animateMotion {
+    display: none;
+  }
+}

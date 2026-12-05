@@ -1,0 +1,114 @@
+{
+  "fetchedAt": "2026-12-05T22:23:15.897Z",
+  "profileUrl": "https://medium.com/@jmibarra86?source=rss-9c982758840e------2",
+  "articles": [
+    {
+      "guid": "https://medium.com/p/cf54b43abbe4",
+      "title": "“Premortem” como evitar el exceso de confianza",
+      "link": "https://jmibarra86.medium.com/premortem-como-evitar-el-exceso-de-confianza-cf54b43abbe4?source=rss-9c982758840e------2",
+      "publishedAt": "2025-09-12T22:04:28.000Z",
+      "categories": [
+        "equipos-de-trabajo",
+        "management",
+        "sesgos"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/5e4907e48fde",
+      "title": "Sobre Reuniones One on One",
+      "link": "https://jmibarra86.medium.com/sobre-reuniones-one-on-one-5e4907e48fde?source=rss-9c982758840e------2",
+      "publishedAt": "2023-06-18T14:46:26.000Z",
+      "categories": [
+        "management",
+        "one-on-one"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/783c3c9acba9",
+      "title": "Machine Learning 101 — SVM (Support Vector Machines)",
+      "link": "https://jmibarra86.medium.com/machine-learning-101-svm-support-vector-machines-783c3c9acba9?source=rss-9c982758840e------2",
+      "publishedAt": "2023-04-05T22:04:11.000Z",
+      "categories": [
+        "machine-learning",
+        "python",
+        "svm"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/f9d4a55bad6f",
+      "title": "Machine LearninPerceptron",
+      "link": "https://jmibarra86.medium.com/machine-learninperceptron-f9d4a55bad6f?source=rss-9c982758840e------2",
+      "publishedAt": "2023-04-02T14:04:40.000Z",
+      "categories": [
+        "machine-learning",
+        "perceptron",
+        "python"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/36b67fe5b6a9",
+      "title": "Machine Learning 101 — Clasificador Naive Bayes",
+      "link": "https://jmibarra86.medium.com/machine-learning-101-clasificador-naive-bayes-36b67fe5b6a9?source=rss-9c982758840e------2",
+      "publishedAt": "2023-03-19T19:20:31.000Z",
+      "categories": [
+        "machine-learning",
+        "bayes-theorem",
+        "naive-bayes"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/8161d3dce682",
+      "title": "Machine Learning 101 — Regresión lineal",
+      "link": "https://jmibarra86.medium.com/machine-learning-101-regresi%C3%B3n-lineal-8161d3dce682?source=rss-9c982758840e------2",
+      "publishedAt": "2023-03-13T22:23:28.000Z",
+      "categories": [
+        "python",
+        "machine-learning",
+        "regresion-lineal"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/5446f3b2491f",
+      "title": "Machine Learning 101 — KNN (K Nearest Neighbors)",
+      "link": "https://jmibarra86.medium.com/machine-learning-101-knn-k-nearest-neighbors-5446f3b2491f?source=rss-9c982758840e------2",
+      "publishedAt": "2023-03-09T21:35:24.000Z",
+      "categories": [
+        "knn-algorithm",
+        "machine-learning"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/7b7cfc58c05b",
+      "title": "ChatGPT — Aumentá tu productividad",
+      "link": "https://jmibarra86.medium.com/chatgpt-aument%C3%A1-tu-productividad-7b7cfc58c05b?source=rss-9c982758840e------2",
+      "publishedAt": "2023-02-22T21:49:36.000Z",
+      "categories": [
+        "productivity",
+        "chatgpt"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/30b21e2fb4ab",
+      "title": "5 consejos para leer más que nunca",
+      "link": "https://jmibarra86.medium.com/5-consejos-para-leer-m%C3%A1s-que-nunca-30b21e2fb4ab?source=rss-9c982758840e------2",
+      "publishedAt": "2022-07-30T18:27:56.000Z",
+      "categories": [
+        "lectura",
+        "libros",
+        "productividad"
+      ]
+    },
+    {
+      "guid": "https://medium.com/p/961c0d706497",
+      "title": "El fin de Atlassian Server",
+      "link": "https://jmibarra86.medium.com/el-final-de-atlassian-server-961c0d706497?source=rss-9c982758840e------2",
+      "publishedAt": "2022-03-05T15:08:15.000Z",
+      "categories": [
+        "jira-cloud",
+        "jira",
+        "confluence",
+        "atlassian"
+      ]
+    }
+  ]
+}
